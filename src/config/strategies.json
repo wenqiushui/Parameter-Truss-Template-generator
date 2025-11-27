@@ -1,0 +1,123 @@
+{
+  "type_strategies": {
+    "truss": {
+      "warren": {
+        "name": "标准沃伦桁架",
+        "description": "等腰三角形腹杆的经典沃伦桁架",
+        "chord_type": "BOTTOM_CHORD",
+        "top_chord_type": "TOP_CHORD",
+        "web_type": "WEB_DIAGONAL"
+      },
+      "warren_alternating": {
+        "name": "交替腹杆沃伦桁架",
+        "description": "腹杆类型交替的沃伦桁架，提供多样性",
+        "chord_type": "BOTTOM_CHORD",
+        "top_chord_type": "TOP_CHORD",
+        "web_type": ["WEB_DIAGONAL_A", "WEB_DIAGONAL_B"]
+      },
+      "pratt": {
+        "name": "普拉特桁架",
+        "description": "垂直杆件受压，斜杆受拉的桁架形式",
+        "chord_type": "BOTTOM_CHORD",
+        "top_chord_type": "TOP_CHORD",
+        "web_vertical_type": "WEB_VERTICAL",
+        "web_diagonal_type": "WEB_DIAGONAL"
+      },
+      "howe": {
+        "name": "豪威桁架",
+        "description": "垂直杆件受拉，斜杆受压的桁架形式",
+        "chord_type": "BOTTOM_CHORD",
+        "top_chord_type": "TOP_CHORD",
+        "web_vertical_type": "WEB_VERTICAL",
+        "web_diagonal_type": "WEB_DIAGONAL"
+      },
+      "pitched": {
+        "name": "坡屋顶桁架",
+        "description": "适用于坡屋顶结构的桁架形式",
+        "chord_type": "BOTTOM_CHORD",
+        "top_chord_type": "TOP_CHORD",
+        "web_type": "WEB_VERTICAL"
+      }
+    },
+    "wall": {
+      "standard_frame": {
+        "name": "标准墙架",
+        "description": "包含门窗洞口的标准墙体框架",
+        "bottom_track": "BOTTOM_TRACK",
+        "top_track": "TOP_TRACK",
+        "field_stud": "FIELD_STUD",
+        "cripple_stud": "CRIPPLE_STUD",
+        "header": "HEADER",
+        "sill": "SILL"
+      },
+      "load_bearing_wall": {
+        "name": "承重墙",
+        "description": "增强型承重墙体框架",
+        "bottom_track": "BOTTOM_TRACK",
+        "top_track": "TOP_TRACK",
+        "field_stud": "FIELD_STUD",
+        "cripple_stud": "CRIPPLE_STUD",
+        "header": "HEADER",
+        "sill": "SILL"
+      },
+      "partition_wall": {
+        "name": "隔墙",
+        "description": "非承重隔墙框架",
+        "bottom_track": "BOTTOM_TRACK",
+        "top_track": "TOP_TRACK",
+        "field_stud": "FIELD_STUD",
+        "cripple_stud": "CRIPPLE_STUD"
+      }
+    }
+  },
+  "connection_strategies": {
+    "truss": {
+      "standard": {
+        "name": "标准连接",
+        "description": "桁架标准连接方式",
+        "chord_connection": "center_to_center",
+        "web_connection": "web_back_to_web_back"
+      },
+      "customized": {
+        "name": "定制连接",
+        "description": "针对特殊需求的定制连接",
+        "chord_connection": "moment_connection",
+        "web_connection": "pinned_connection"
+      },
+      "lap_joint": {
+        "name": "搭接连接",
+        "description": "采用搭接节点的连接方式",
+        "chord_connection": "lap_connection",
+        "web_connection": "center_to_center"
+      },
+      "rigid": {
+        "name": "刚性连接",
+        "description": "所有节点采用刚性连接",
+        "chord_connection": "moment_connection",
+        "web_connection": "moment_connection"
+      },
+      "pinned": {
+        "name": "铰接连接",
+        "description": "所有节点采用铰接连接",
+        "chord_connection": "pinned_connection",
+        "web_connection": "pinned_connection"
+      }
+    },
+    "wall": {
+      "standard_cfs": {
+        "name": "标准冷弯钢连接",
+        "description": "冷弯钢墙架标准连接方式",
+        "stud_track_connection": "stud_to_track",
+        "header_connection": "lap_connection",
+        "sill_connection": "center_to_center"
+      },
+      "enhanced_cfs": {
+        "name": "增强冷弯钢连接",
+        "description": "增强型冷弯钢连接，提高承载能力",
+        "stud_track_connection": "moment_connection",
+        "header_connection": "moment_connection",
+        "sill_connection": "center_to_center"
+      }
+    }
+  }
+}

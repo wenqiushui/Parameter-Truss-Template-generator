@@ -1,0 +1,325 @@
+{
+  "structure_types": {
+    "truss": {
+      "name": "桁架结构",
+      "display_name": "桁架",
+      "required_members": ["TOP_CHORD", "BOTTOM_CHORD", "WEB_DIAGONAL"],
+      "optional_members": ["VERTICAL_POST"],
+      "required_params": ["span", "numPanels"],
+      "optional_params": ["height1", "height2", "overhang"],
+      "param_constraints": {
+        "span": {
+          "type": "number",
+          "min": 100,
+          "max": 50000,
+          "unit": "mm",
+          "description": "桁架跨度"
+        },
+        "height1": {
+          "type": "number",
+          "min": 100,
+          "max": 10000,
+          "unit": "mm",
+          "description": "起始高度"
+        },
+        "height2": {
+          "type": "number",
+          "min": 100,
+          "max": 10000,
+          "unit": "mm",
+          "description": "终止高度"
+        },
+        "numPanels": {
+          "type": "integer",
+          "min": 1,
+          "max": 100,
+          "description": "面板数量"
+        },
+        "overhang": {
+          "type": "number",
+          "min": 0,
+          "max": 2000,
+          "unit": "mm",
+          "description": "悬挑长度"
+        }
+      },
+      "validation_rules": {
+        "aspect_ratio_range": [4.0, 20.0],
+        "panel_length_range": [200, 2000],
+        "height_ratio_range": [0.1, 2.0],
+        "member_length_checks": true
+      }
+    },
+    "wall": {
+      "name": "墙体结构",
+      "display_name": "墙体",
+      "required_members": ["BOTTOM_TRACK", "TOP_TRACK", "FIELD_STUD"],
+      "optional_members": ["JAMB_STUD", "HEADER", "SILL", "BRACING"],
+      "required_params": ["width", "height"],
+      "optional_params": ["studSpacing", "openingStudSpacing", "openings"],
+      "param_constraints": {
+        "width": {
+          "type": "number",
+          "min": 100,
+          "max": 50000,
+          "unit": "mm",
+          "description": "墙体宽度"
+        },
+        "height": {
+          "type": "number",
+          "min": 100,
+          "max": 20000,
+          "unit": "mm",
+          "description": "墙体高度"
+        },
+        "studSpacing": {
+          "type": "number",
+          "min": 200,
+          "max": 1000,
+          "unit": "mm",
+          "description": "立柱间距"
+        },
+        "openingStudSpacing": {
+          "type": "number",
+          "min": 100,
+          "max": 600,
+          "unit": "mm",
+          "description": "开孔处立柱间距"
+        },
+        "openings": {
+          "type": "array",
+          "description": "门窗开孔列表",
+          "item_schema": {
+            "X_start": {"type": "number", "min": 0},
+            "W_open": {"type": "number", "min": 100},
+            "Z_bottom": {"type": "number", "min": 0},
+            "H_open": {"type": "number", "min": 100},
+            "type": {"type": "string", "enum": ["door", "window"]}
+          }
+        }
+      },
+      "validation_rules": {
+        "stud_spacing_range": [300, 600],
+        "wall_height_range": [2000, 5000],
+        "opening_checks": true,
+        "aspect_ratio_range": [0.5, 10.0]
+      }
+    }
+  },
+  "profile_types": {
+    "C": {
+      "name": "C型钢",
+      "display_name": "C型钢",
+      "required_params": ["depth", "width", "thickness", "lip_length"],
+      "optional_params": [],
+      "param_constraints": {
+        "depth": {
+          "type": "number",
+          "min": 50,
+          "max": 500,
+          "unit": "mm",
+          "description": "截面深度"
+        },
+        "width": {
+          "type": "number",
+          "min": 30,
+          "max": 200,
+          "unit": "mm",
+          "description": "翼缘宽度"
+        },
+        "thickness": {
+          "type": "number",
+          "min": 0.5,
+          "max": 10.0,
+          "unit": "mm",
+          "description": "材料厚度"
+        },
+        "lip_length": {
+          "type": "number",
+          "min": 10,
+          "max": 50,
+          "unit": "mm",
+          "description": "卷边长度"
+        }
+      }
+    },
+    "U": {
+      "name": "U型钢",
+      "display_name": "U型钢",
+      "required_params": ["depth", "width", "thickness"],
+      "optional_params": ["lip_length"],
+      "param_constraints": {
+        "depth": {
+          "type": "number",
+          "min": 50,
+          "max": 500,
+          "unit": "mm",
+          "description": "截面深度"
+        },
+        "width": {
+          "type": "number",
+          "min": 30,
+          "max": 200,
+          "unit": "mm",
+          "description": "翼缘宽度"
+        },
+        "thickness": {
+          "type": "number",
+          "min": 0.5,
+          "max": 10.0,
+          "unit": "mm",
+          "description": "材料厚度"
+        },
+        "lip_length": {
+          "type": "number",
+          "min": 0,
+          "max": 50,
+          "unit": "mm",
+          "description": "卷边长度"
+        }
+      }
+    },
+    "RECT": {
+      "name": "矩形管",
+      "display_name": "矩形管",
+      "required_params": ["depth", "width", "thickness"],
+      "optional_params": [],
+      "param_constraints": {
+        "depth": {
+          "type": "number",
+          "min": 20,
+          "max": 500,
+          "unit": "mm",
+          "description": "截面高度"
+        },
+        "width": {
+          "type": "number",
+          "min": 20,
+          "max": 500,
+          "unit": "mm",
+          "description": "截面宽度"
+        },
+        "thickness": {
+          "type": "number",
+          "min": 1.0,
+          "max": 20.0,
+          "unit": "mm",
+          "description": "壁厚"
+        }
+      }
+    },
+    "L": {
+      "name": "角钢",
+      "display_name": "角钢",
+      "required_params": ["depth", "width", "thickness"],
+      "optional_params": [],
+      "param_constraints": {
+        "depth": {
+          "type": "number",
+          "min": 20,
+          "max": 250,
+          "unit": "mm",
+          "description": "肢长1"
+        },
+        "width": {
+          "type": "number",
+          "min": 20,
+          "max": 250,
+          "unit": "mm",
+          "description": "肢长2"
+        },
+        "thickness": {
+          "type": "number",
+          "min": 2.0,
+          "max": 20.0,
+          "unit": "mm",
+          "description": "厚度"
+        }
+      }
+    },
+    "TUBE": {
+      "name": "圆管",
+      "display_name": "圆管",
+      "required_params": ["diameter", "thickness"],
+      "optional_params": [],
+      "param_constraints": {
+        "diameter": {
+          "type": "number",
+          "min": 20,
+          "max": 500,
+          "unit": "mm",
+          "description": "外径"
+        },
+        "thickness": {
+          "type": "number",
+          "min": 1.0,
+          "max": 20.0,
+          "unit": "mm",
+          "description": "壁厚"
+        }
+      }
+    },
+    "SOLID": {
+      "name": "实心圆钢",
+      "display_name": "实心圆钢",
+      "required_params": ["diameter"],
+      "optional_params": [],
+      "param_constraints": {
+        "diameter": {
+          "type": "number",
+          "min": 6,
+          "max": 100,
+          "unit": "mm",
+          "description": "直径"
+        }
+      }
+    }
+  },
+  "connection_rules": {
+    "alignment_types": {
+      "start": {
+        "name": "起始对齐",
+        "description": "杆件从起点开始对齐"
+      },
+      "center": {
+        "name": "中心对齐",
+        "description": "杆件在两点之间居中"
+      },
+      "end": {
+        "name": "终点对齐",
+        "description": "杆件从终点开始对齐"
+      }
+    },
+    "anchor_types": {
+      "axis_center": "轴心点",
+      "web_back_center": "腹板中心",
+      "flange_tip_out": "翼缘外侧端点",
+      "face_center_positive_x": "X正向面中心",
+      "face_center_negative_x": "X负向面中心",
+      "face_center_positive_y": "Y正向面中心",
+      "face_center_negative_y": "Y负向面中心"
+    },
+    "material_types": {
+      "S280": "S280钢材",
+      "S350": "S350钢材",
+      "G300": "G300镀锌钢",
+      "G500": "G500镀锌钢"
+    }
+  },
+  "template_schema": {
+    "required_fields": [
+      "template_id",
+      "metadata",
+      "layout_config",
+      "member_configs"
+    ],
+    "metadata_fields": {
+      "required": ["name", "version"],
+      "optional": ["description", "author", "createdDate", "tags"]
+    },
+    "layout_config_fields": {
+      "required": ["structure_type"],
+      "optional": ["type", "type_strategy", "connection_strategy"]
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "connection_rules": {
+    "center_to_center": {
+      "name": "中心对齐连接",
+      "description": "杆件端点与节点对齐，截面形心重合",
+      "start_anchor": "axis_center",
+      "end_anchor": "axis_center",
+      "alignment": "center",
+      "rotation_deg": 0,
+      "overlap_length": 0,
+      "gap_length": 0,
+      "applicable_types": ["all"],
+      "use_cases": ["标准桁架连接", "框架梁柱连接"]
+    },
+    "web_back_to_web_back": {
+      "name": "腹板背面对齐",
+      "description": "腹板背面中心线与节点重合，开口朝向统一",
+      "start_anchor": "web_back_center",
+      "end_anchor": "web_back_center",
+      "alignment": "center",
+      "rotation_deg": 0,
+      "overlap_length": 0,
+      "gap_length": 0,
+      "applicable_types": ["C", "U"],
+      "use_cases": ["C型钢桁架", "开口截面连接"]
+    },
+    "flange_tip_alignment": {
+      "name": "翼缘端部对齐",
+      "description": "翼缘外端与节点重合，常用于悬挑连接",
+      "start_anchor": "flange_tip_out",
+      "end_anchor": "flange_tip_out",
+      "alignment": "start",
+      "rotation_deg": 0,
+      "overlap_length": 0,
+      "gap_length": 0,
+      "applicable_types": ["C", "U"],
+      "use_cases": ["悬挑结构", "翼缘对齐要求"]
+    },
+    "lap_connection": {
+      "name": "搭接连接",
+      "description": "杆件端部搭接，常用于连续梁",
+      "start_anchor": "axis_center",
+      "end_anchor": "axis_center",
+      "alignment": "end",
+      "rotation_deg": 0,
+      "overlap_length": 50,
+      "gap_length": 0,
+      "applicable_types": ["all"],
+      "use_cases": ["连续梁", "搭接节点"]
+    },
+    "stud_to_track": {
+      "name": "立柱-导梁连接",
+      "description": "立柱腹板中心与导梁翼缘中心连接",
+      "start_anchor": "WebCenter",
+      "end_anchor": "BottomFlangeCenterline",
+      "alignment": "center",
+      "rotation_deg": 0,
+      "overlap_length": 0,
+      "gap_length": 0,
+      "applicable_types": ["C", "U"],
+      "use_cases": ["冷弯墙架", "立柱连接"]
+    },
+    "moment_connection": {
+      "name": "刚性连接",
+      "description": "完全刚性连接，传递弯矩",
+      "start_anchor": "axis_center",
+      "end_anchor": "axis_center",
+      "alignment": "center",
+      "rotation_deg": 0,
+      "overlap_length": 0,
+      "gap_length": 0,
+      "applicable_types": ["all"],
+      "use_cases": ["框架节点", "刚性连接"]
+    },
+    "pinned_connection": {
+      "name": "铰接连接",
+      "description": "仅传递剪力，不传递弯矩",
+      "start_anchor": "axis_center",
+      "end_anchor": "axis_center",
+      "alignment": "center",
+      "rotation_deg": 0,
+      "overlap_length": 0,
+      "gap_length": 2,
+      "applicable_types": ["all"],
+      "use_cases": ["桁架节点", "铰接支撑"]
+    }
+  },
+  "alignment_types": {
+    "start": {
+      "name": "起始端点对齐",
+      "description": "杆件起始端与节点重合"
+    },
+    "center": {
+      "name": "杆件中心对齐",
+      "description": "杆件几何中心与节点重合"
+    },
+    "end": {
+      "name": "终点端点对齐",
+      "description": "杆件终点端与节点重合"
+    }
+  },
+  "anchor_descriptions": {
+    "axis_center": "几何形心",
+    "web_back_center": "腹板背面中心",
+    "web_center": "腹板几何中心",
+    "flange_tip_out": "翼缘外端点",
+    "lip_end_out": "卷边外端点",
+    "WebCenter": "腹板中心",
+    "TopFlangeCenterline": "上翼缘中心线",
+    "BottomFlangeCenterline": "下翼缘中心线",
+    "face_center+X": "+X面中心",
+    "face_center-X": "-X面中心",
+    "face_center+Y": "+Y面中心",
+    "face_center-Y": "-Y面中心",
+    "edge_center": "边中心"
+  }
+}

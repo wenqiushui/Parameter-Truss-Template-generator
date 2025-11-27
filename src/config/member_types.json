@@ -1,0 +1,373 @@
+{
+  "member_types": {
+    "truss_types": {
+      "BOTTOM_CHORD": {
+        "name": "下弦杆",
+        "description": "桁架下部主要受力杆件",
+        "default_profile": {
+          "kind": "C",
+          "params": {
+            "web_depth": 150,
+            "flange_width": 41,
+            "lip_width": 15,
+            "thickness": 1.5
+          }
+        },
+        "available_anchors": [
+          "axis_center",
+          "web_back_center",
+          "TopFlangeCenterline"
+        ],
+        "default_material": "S280",
+        "configurable": [
+          "profile",
+          "material",
+          "anchor",
+          "connection_rule"
+        ],
+        "constraints": {
+          "min_length": 200,
+          "max_length": 12000
+        },
+        "default_connection_rule": "center_to_center"
+      },
+      "TOP_CHORD": {
+        "name": "上弦杆",
+        "description": "桁架上弦主要受力杆件",
+        "default_profile": {
+          "kind": "C",
+          "params": {
+            "web_depth": 150,
+            "flange_width": 41,
+            "lip_width": 15,
+            "thickness": 1.5
+          }
+        },
+        "available_anchors": [
+          "axis_center",
+          "web_back_center",
+          "BottomFlangeCenterline"
+        ],
+        "default_material": "S280",
+        "configurable": [
+          "profile",
+          "material",
+          "anchor",
+          "connection_rule"
+        ],
+        "constraints": {
+          "min_length": 200,
+          "max_length": 12000
+        },
+        "default_connection_rule": "center_to_center"
+      },
+      "WEB_DIAGONAL": {
+        "name": "斜腹杆",
+        "description": "桁架斜向受力杆件",
+        "default_profile": {
+          "kind": "C",
+          "params": {
+            "web_depth": 120,
+            "flange_width": 40,
+            "lip_width": 12,
+            "thickness": 1.2
+          }
+        },
+        "available_anchors": [
+          "axis_center",
+          "web_back_center"
+        ],
+        "default_material": "S280",
+        "configurable": [
+          "profile",
+          "material",
+          "anchor",
+          "connection_rule"
+        ],
+        "constraints": {
+          "min_length": 150,
+          "max_length": 6000
+        },
+        "default_connection_rule": "web_back_to_web_back"
+      },
+      "WEB_VERTICAL": {
+        "name": "垂直腹杆",
+        "description": "桁架垂直受力杆件",
+        "default_profile": {
+          "kind": "C",
+          "params": {
+            "web_depth": 120,
+            "flange_width": 40,
+            "lip_width": 12,
+            "thickness": 1.2
+          }
+        },
+        "available_anchors": [
+          "axis_center",
+          "web_back_center"
+        ],
+        "default_material": "S280",
+        "configurable": [
+          "profile",
+          "material",
+          "anchor",
+          "connection_rule"
+        ],
+        "constraints": {
+          "min_length": 150,
+          "max_length": 3000
+        },
+        "default_connection_rule": "web_back_to_web_back"
+      }
+    },
+    "wall_types": {
+      "BOTTOM_TRACK": {
+        "name": "底部导梁",
+        "description": "墙体底部基础构件",
+        "default_profile": {
+          "kind": "U",
+          "params": {
+            "web_depth": 150,
+            "flange_width": 41,
+            "lip_width": 15,
+            "thickness": 1.09
+          }
+        },
+        "available_anchors": [
+          "axis_center",
+          "BottomFlangeCenterline"
+        ],
+        "default_material": "S280",
+        "configurable": [
+          "profile",
+          "material",
+          "anchor",
+          "connection_rule"
+        ],
+        "constraints": {
+          "min_length": 500,
+          "max_length": 6000
+        },
+        "default_connection_rule": "center_to_center"
+      },
+      "TOP_TRACK": {
+        "name": "顶部导梁",
+        "description": "墙体顶部基础构件",
+        "default_profile": {
+          "kind": "U",
+          "params": {
+            "web_depth": 150,
+            "flange_width": 41,
+            "lip_width": 15,
+            "thickness": 1.09
+          }
+        },
+        "available_anchors": [
+          "axis_center",
+          "TopFlangeCenterline"
+        ],
+        "default_material": "S280",
+        "configurable": [
+          "profile",
+          "material",
+          "anchor",
+          "connection_rule"
+        ],
+        "constraints": {
+          "min_length": 500,
+          "max_length": 6000
+        },
+        "default_connection_rule": "center_to_center"
+      },
+      "FIELD_STUD": {
+        "name": "普通立柱",
+        "description": "墙体主要受力立柱",
+        "default_profile": {
+          "kind": "C",
+          "params": {
+            "web_depth": 150,
+            "flange_width": 41,
+            "lip_width": 15,
+            "thickness": 1.09
+          }
+        },
+        "available_anchors": [
+          "WebCenter",
+          "axis_center"
+        ],
+        "default_material": "S280",
+        "configurable": [
+          "profile",
+          "material",
+          "anchor",
+          "connection_rule"
+        ],
+        "constraints": {
+          "min_length": 500,
+          "max_length": 4000
+        },
+        "default_connection_rule": "stud_to_track"
+      },
+      "CRIPPLE_STUD": {
+        "name": "碎立柱",
+        "description": "门窗洞口短立柱",
+        "default_profile": {
+          "kind": "C",
+          "params": {
+            "web_depth": 150,
+            "flange_width": 41,
+            "lip_width": 15,
+            "thickness": 1.09
+          }
+        },
+        "available_anchors": [
+          "WebCenter",
+          "axis_center"
+        ],
+        "default_material": "S280",
+        "configurable": [
+          "profile",
+          "material",
+          "anchor",
+          "connection_rule"
+        ],
+        "constraints": {
+          "min_length": 200,
+          "max_length": 2000
+        },
+        "default_connection_rule": "stud_to_track"
+      },
+      "HEADER": {
+        "name": "过梁",
+        "description": "门窗洞口上方承重构件",
+        "default_profile": {
+          "kind": "C",
+          "params": {
+            "web_depth": 150,
+            "flange_width": 41,
+            "lip_width": 15,
+            "thickness": 1.09
+          }
+        },
+        "available_anchors": [
+          "axis_center",
+          "TopFlangeCenterline"
+        ],
+        "default_material": "S280",
+        "configurable": [
+          "profile",
+          "material",
+          "anchor",
+          "connection_rule"
+        ],
+        "constraints": {
+          "min_length": 600,
+          "max_length": 3000
+        },
+        "default_connection_rule": "lap_connection"
+      },
+      "SILL": {
+        "name": "窗台",
+        "description": "窗户洞口下部构件",
+        "default_profile": {
+          "kind": "C",
+          "params": {
+            "web_depth": 150,
+            "flange_width": 41,
+            "lip_width": 15,
+            "thickness": 1.09
+          }
+        },
+        "available_anchors": [
+          "axis_center",
+          "BottomFlangeCenterline"
+        ],
+        "default_material": "S280",
+        "configurable": [
+          "profile",
+          "material",
+          "anchor",
+          "connection_rule"
+        ],
+        "constraints": {
+          "min_length": 600,
+          "max_length": 3000
+        },
+        "default_connection_rule": "center_to_center"
+      }
+    }
+  },
+  "profile_types": {
+    "C": {
+      "name": "C型钢",
+      "description": "冷弯C型钢，开口朝向可配置",
+      "parameters": ["web_depth", "flange_width", "lip_width", "thickness"],
+      "param_descriptions": {
+        "web_depth": "腹板高度 (mm)",
+        "flange_width": "翼缘宽度 (mm)",
+        "lip_width": "卷边宽度 (mm)",
+        "thickness": "钢板厚度 (mm)"
+      }
+    },
+    "U": {
+      "name": "U型钢",
+      "description": "冷弯U型钢，槽型截面",
+      "parameters": ["web_depth", "flange_width", "thickness"],
+      "param_descriptions": {
+        "web_depth": "腹板高度 (mm)",
+        "flange_width": "翼缘宽度 (mm)",
+        "thickness": "钢板厚度 (mm)"
+      }
+    },
+    "RECT": {
+      "name": "矩形管",
+      "description": "矩形闭口截面",
+      "parameters": ["depth", "width", "thickness"],
+      "param_descriptions": {
+        "depth": "截面高度 (mm)",
+        "width": "截面宽度 (mm)",
+        "thickness": "壁厚 (mm)"
+      }
+    },
+    "CIRC": {
+      "name": "圆管",
+      "description": "圆形闭口截面",
+      "parameters": ["diameter", "thickness"],
+      "param_descriptions": {
+        "diameter": "外径 (mm)",
+        "thickness": "壁厚 (mm)"
+      }
+    }
+  },
+  "material_grades": {
+    "S280": {
+      "name": "S280",
+      "description": "标准结构钢，屈服强度280MPa",
+      "yield_strength": 280,
+      "ultimate_strength": 360,
+      "density": 7850
+    },
+    "S350": {
+      "name": "S350",
+      "description": "高强度结构钢，屈服强度350MPa",
+      "yield_strength": 350,
+      "ultimate_strength": 450,
+      "density": 7850
+    },
+    "S450": {
+      "name": "S450",
+      "description": "超高强度结构钢，屈服强度450MPa",
+      "yield_strength": 450,
+      "ultimate_strength": 550,
+      "density": 7850
+    },
+    "G300": {
+      "name": "G300",
+      "description": "镀锌钢G300等级，适用于墙架系统",
+      "yield_strength": 300,
+      "ultimate_strength": 400,
+      "density": 7850,
+      "coating": "galvanized"
+    }
+  }
+}
